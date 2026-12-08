@@ -1,15 +1,14 @@
 cff-version: 1.2.0
 message: "If you use these materials, please cite both this archive and the associated article."
-title: "Reproduction materials for: Schema Lineage Granularity for Historical SQL Migration under Schema Evolution"
+title: "Reproduction materials for: Structured Segmentation Evidence for SQL Rewriting under Controlled Schema Evolution"
 abstract: >-
   Per-item judge outputs, evolution manifests, prompt specifications, statistical
   routines, boundary probes and the scripts that generate them, supporting a controlled
-  study of schema-lineage granularity for historical SQL migration on BIRD dev/train
-  databases (610 controlled items over 11 databases; column-level lineage versus
-  segment-level expression lineage under a fixed deterministic rewriter). The manuscript
-  itself (4 main-text tables, 9 figures) and its 45 supplementary tables (Table S-1 to
-  Table S-45, published as Online Resource 1 with the article) are NOT included in this
-  archive; the archive holds the data, scripts and statistical products needed to
+  study of lineage-evidence representations for historical SQL rewriting on BIRD dev/train
+  databases (610 controlled items over 11 databases; column-level correspondence versus
+  structured segmentation evidence under fixed executors). The manuscript itself and its
+  supplementary tables, published as Online Resource 1 with the article, are NOT included
+  in this archive; the archive holds the data, scripts and statistical products needed to
   recompute every reported number.
 type: dataset
 authors:

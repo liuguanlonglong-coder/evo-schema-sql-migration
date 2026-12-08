@@ -1,0 +1,512 @@
+{
+ "judge": "r0 归一化多重集（与 m4_master_table.py 同口径）",
+ "items": 230,
+ "events": 5,
+ "summary": {
+  "c1": {
+   "n": 230,
+   "EX": 13,
+   "EX_pct": 5.7,
+   "SILENT": 198,
+   "ERROR": 7,
+   "OVER_ABSTAIN": 12,
+   "native_EX": 13
+  },
+  "c2": {
+   "n": 230,
+   "EX": 23,
+   "EX_pct": 10.0,
+   "SILENT": 179,
+   "ERROR": 9,
+   "OVER_ABSTAIN": 19,
+   "native_EX": 23
+  },
+  "c3m": {
+   "n": 230,
+   "EX": 6,
+   "EX_pct": 2.6,
+   "SILENT": 223,
+   "ERROR": 0,
+   "OVER_ABSTAIN": 1,
+   "native_EX": 6
+  },
+  "c3md": {
+   "n": 230,
+   "EX": 112,
+   "EX_pct": 48.7,
+   "SILENT": 117,
+   "ERROR": 1,
+   "OVER_ABSTAIN": 0,
+   "native_EX": 112
+  },
+  "c3np": {
+   "n": 230,
+   "EX": 69,
+   "EX_pct": 30.0,
+   "SILENT": 160,
+   "ERROR": 1,
+   "OVER_ABSTAIN": 0,
+   "native_EX": 69
+  },
+  "c3o": {
+   "n": 230,
+   "EX": 149,
+   "EX_pct": 64.8,
+   "SILENT": 80,
+   "ERROR": 1,
+   "OVER_ABSTAIN": 0,
+   "native_EX": 149
+  },
+  "c3mp": {
+   "n": 230,
+   "EX": 183,
+   "EX_pct": 79.6,
+   "SILENT": 47,
+   "ERROR": 0,
+   "OVER_ABSTAIN": 0,
+   "native_EX": 183
+  }
+ },
+ "pairs": [
+  {
+   "a": "c2",
+   "b": "c3m",
+   "level": "item",
+   "n": 230,
+   "a_only": 22,
+   "b_only": 5,
+   "tied": 203,
+   "discordant": 27,
+   "diff_pp": 7.4,
+   "p_two_sided": 0.0015
+  },
+  {
+   "a": "c2",
+   "b": "c3m",
+   "level": "event",
+   "n": 5,
+   "a_only": 2,
+   "b_only": 1,
+   "tied": 2,
+   "discordant": 3,
+   "p_two_sided": 1.0,
+   "detail": [
+    {
+     "event": "california_schools",
+     "a_EX": 5,
+     "b_EX": 2,
+     "side": "+"
+    },
+    {
+     "event": "financial",
+     "a_EX": 0,
+     "b_EX": 0,
+     "side": "="
+    },
+    {
+     "event": "formula_1",
+     "a_EX": 18,
+     "b_EX": 1,
+     "side": "+"
+    },
+    {
+     "event": "student_club",
+     "a_EX": 0,
+     "b_EX": 0,
+     "side": "="
+    },
+    {
+     "event": "thrombosis_prediction",
+     "a_EX": 0,
+     "b_EX": 3,
+     "side": "-"
+    }
+   ]
+  },
+  {
+   "a": "c3m",
+   "b": "c3md",
+   "level": "item",
+   "n": 230,
+   "a_only": 1,
+   "b_only": 107,
+   "tied": 122,
+   "discordant": 108,
+   "diff_pp": -46.1,
+   "p_two_sided": 0.0
+  },
+  {
+   "a": "c3m",
+   "b": "c3md",
+   "level": "event",
+   "n": 5,
+   "a_only": 0,
+   "b_only": 5,
+   "tied": 0,
+   "discordant": 5,
+   "p_two_sided": 0.0625,
+   "detail": [
+    {
+     "event": "california_schools",
+     "a_EX": 2,
+     "b_EX": 18,
+     "side": "-"
+    },
+    {
+     "event": "financial",
+     "a_EX": 0,
+     "b_EX": 25,
+     "side": "-"
+    },
+    {
+     "event": "formula_1",
+     "a_EX": 1,
+     "b_EX": 19,
+     "side": "-"
+    },
+    {
+     "event": "student_club",
+     "a_EX": 0,
+     "b_EX": 12,
+     "side": "-"
+    },
+    {
+     "event": "thrombosis_prediction",
+     "a_EX": 3,
+     "b_EX": 38,
+     "side": "-"
+    }
+   ]
+  },
+  {
+   "a": "c3md",
+   "b": "c3np",
+   "level": "item",
+   "n": 230,
+   "a_only": 55,
+   "b_only": 12,
+   "tied": 163,
+   "discordant": 67,
+   "diff_pp": 18.7,
+   "p_two_sided": 0.0
+  },
+  {
+   "a": "c3md",
+   "b": "c3np",
+   "level": "event",
+   "n": 5,
+   "a_only": 5,
+   "b_only": 0,
+   "tied": 0,
+   "discordant": 5,
+   "p_two_sided": 0.0625,
+   "detail": [
+    {
+     "event": "california_schools",
+     "a_EX": 18,
+     "b_EX": 16,
+     "side": "+"
+    },
+    {
+     "event": "financial",
+     "a_EX": 25,
+     "b_EX": 18,
+     "side": "+"
+    },
+    {
+     "event": "formula_1",
+     "a_EX": 19,
+     "b_EX": 2,
+     "side": "+"
+    },
+    {
+     "event": "student_club",
+     "a_EX": 12,
+     "b_EX": 0,
+     "side": "+"
+    },
+    {
+     "event": "thrombosis_prediction",
+     "a_EX": 38,
+     "b_EX": 33,
+     "side": "+"
+    }
+   ]
+  },
+  {
+   "a": "c3np",
+   "b": "c3mp",
+   "level": "item",
+   "n": 230,
+   "a_only": 2,
+   "b_only": 116,
+   "tied": 112,
+   "discordant": 118,
+   "diff_pp": -49.6,
+   "p_two_sided": 0.0
+  },
+  {
+   "a": "c3np",
+   "b": "c3mp",
+   "level": "event",
+   "n": 5,
+   "a_only": 0,
+   "b_only": 5,
+   "tied": 0,
+   "discordant": 5,
+   "p_two_sided": 0.0625,
+   "detail": [
+    {
+     "event": "california_schools",
+     "a_EX": 16,
+     "b_EX": 19,
+     "side": "-"
+    },
+    {
+     "event": "financial",
+     "a_EX": 18,
+     "b_EX": 28,
+     "side": "-"
+    },
+    {
+     "event": "formula_1",
+     "a_EX": 2,
+     "b_EX": 42,
+     "side": "-"
+    },
+    {
+     "event": "student_club",
+     "a_EX": 0,
+     "b_EX": 47,
+     "side": "-"
+    },
+    {
+     "event": "thrombosis_prediction",
+     "a_EX": 33,
+     "b_EX": 47,
+     "side": "-"
+    }
+   ]
+  },
+  {
+   "a": "c3m",
+   "b": "c3np",
+   "level": "item",
+   "n": 230,
+   "a_only": 2,
+   "b_only": 65,
+   "tied": 163,
+   "discordant": 67,
+   "diff_pp": -27.4,
+   "p_two_sided": 0.0
+  },
+  {
+   "a": "c3m",
+   "b": "c3np",
+   "level": "event",
+   "n": 5,
+   "a_only": 0,
+   "b_only": 4,
+   "tied": 1,
+   "discordant": 4,
+   "p_two_sided": 0.125,
+   "detail": [
+    {
+     "event": "california_schools",
+     "a_EX": 2,
+     "b_EX": 16,
+     "side": "-"
+    },
+    {
+     "event": "financial",
+     "a_EX": 0,
+     "b_EX": 18,
+     "side": "-"
+    },
+    {
+     "event": "formula_1",
+     "a_EX": 1,
+     "b_EX": 2,
+     "side": "-"
+    },
+    {
+     "event": "student_club",
+     "a_EX": 0,
+     "b_EX": 0,
+     "side": "="
+    },
+    {
+     "event": "thrombosis_prediction",
+     "a_EX": 3,
+     "b_EX": 33,
+     "side": "-"
+    }
+   ]
+  },
+  {
+   "a": "c3m",
+   "b": "c3mp",
+   "level": "item",
+   "n": 230,
+   "a_only": 0,
+   "b_only": 177,
+   "tied": 53,
+   "discordant": 177,
+   "diff_pp": -77.0,
+   "p_two_sided": 0.0
+  },
+  {
+   "a": "c3m",
+   "b": "c3mp",
+   "level": "event",
+   "n": 5,
+   "a_only": 0,
+   "b_only": 5,
+   "tied": 0,
+   "discordant": 5,
+   "p_two_sided": 0.0625,
+   "detail": [
+    {
+     "event": "california_schools",
+     "a_EX": 2,
+     "b_EX": 19,
+     "side": "-"
+    },
+    {
+     "event": "financial",
+     "a_EX": 0,
+     "b_EX": 28,
+     "side": "-"
+    },
+    {
+     "event": "formula_1",
+     "a_EX": 1,
+     "b_EX": 42,
+     "side": "-"
+    },
+    {
+     "event": "student_club",
+     "a_EX": 0,
+     "b_EX": 47,
+     "side": "-"
+    },
+    {
+     "event": "thrombosis_prediction",
+     "a_EX": 3,
+     "b_EX": 47,
+     "side": "-"
+    }
+   ]
+  },
+  {
+   "a": "c3o",
+   "b": "c3np",
+   "level": "item",
+   "n": 230,
+   "a_only": 85,
+   "b_only": 5,
+   "tied": 140,
+   "discordant": 90,
+   "diff_pp": 34.8,
+   "p_two_sided": 0.0
+  },
+  {
+   "a": "c3o",
+   "b": "c3np",
+   "level": "event",
+   "n": 5,
+   "a_only": 5,
+   "b_only": 0,
+   "tied": 0,
+   "discordant": 5,
+   "p_two_sided": 0.0625,
+   "detail": [
+    {
+     "event": "california_schools",
+     "a_EX": 19,
+     "b_EX": 16,
+     "side": "+"
+    },
+    {
+     "event": "financial",
+     "a_EX": 29,
+     "b_EX": 18,
+     "side": "+"
+    },
+    {
+     "event": "formula_1",
+     "a_EX": 19,
+     "b_EX": 2,
+     "side": "+"
+    },
+    {
+     "event": "student_club",
+     "a_EX": 36,
+     "b_EX": 0,
+     "side": "+"
+    },
+    {
+     "event": "thrombosis_prediction",
+     "a_EX": 46,
+     "b_EX": 33,
+     "side": "+"
+    }
+   ]
+  },
+  {
+   "a": "c3np",
+   "b": "c3mp",
+   "level": "item",
+   "n": 230,
+   "a_only": 2,
+   "b_only": 116,
+   "tied": 112,
+   "discordant": 118,
+   "diff_pp": -49.6,
+   "p_two_sided": 0.0
+  },
+  {
+   "a": "c3np",
+   "b": "c3mp",
+   "level": "event",
+   "n": 5,
+   "a_only": 0,
+   "b_only": 5,
+   "tied": 0,
+   "discordant": 5,
+   "p_two_sided": 0.0625,
+   "detail": [
+    {
+     "event": "california_schools",
+     "a_EX": 16,
+     "b_EX": 19,
+     "side": "-"
+    },
+    {
+     "event": "financial",
+     "a_EX": 18,
+     "b_EX": 28,
+     "side": "-"
+    },
+    {
+     "event": "formula_1",
+     "a_EX": 2,
+     "b_EX": 42,
+     "side": "-"
+    },
+    {
+     "event": "student_club",
+     "a_EX": 0,
+     "b_EX": 47,
+     "side": "-"
+    },
+    {
+     "event": "thrombosis_prediction",
+     "a_EX": 33,
+     "b_EX": 47,
+     "side": "-"
+    }
+   ]
+  }
+ ]
+}

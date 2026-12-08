@@ -1,13 +1,13 @@
 {
- "version": "materials-v7",
+ "version": "materials-v20",
  "files": {
   "ARCHIVE.md": {
    "sha1": "2f93f5a7b91f50f5df64e1c5182ef016b3355b76",
    "bytes": 1207
   },
   "CITATION.cff": {
-   "sha1": "eb6fb143a88fe0e0b1c792835a3a84f93a2bf044",
-   "bytes": 1746
+   "sha1": "b46e573afb0a9f2682465590fe0ae590c6c63b33",
+   "bytes": 1687
   },
   "DAS.md": {
    "sha1": "ec83526341966b25ce40d67c95f95c579ed69fcf",
@@ -22,8 +22,8 @@
    "bytes": 1430
   },
   "README.md": {
-   "sha1": "af2b36760b64924c4f16ee6e8b7cee09324eb5db",
-   "bytes": 9837
+   "sha1": "cf0ea146a2c932c54f4af6e2f9d2644cdc95ccfb",
+   "bytes": 20709
   },
   "UPLOAD_CHECKLIST.md": {
    "sha1": "3a32f89ef24a0a390bdba9bad000ff0ea1ac6b46",
@@ -556,6 +556,318 @@
   "stats/stats_rw.json": {
    "sha1": "5ee1f83c6a3f72b3fa801e08edf5d27668072eb5",
    "bytes": 5585
+  },
+  "code/replicate_rungs.py": {
+   "sha1": "c262898f66e9c16d6cfee815a7bdaef59d43529d",
+   "bytes": 3920
+  },
+  "code/score_repeats.py": {
+   "sha1": "d0679b77fdcc6f7a073183cfab5e563402a80204",
+   "bytes": 7776
+  },
+  "runs/e1_rep_r1_c2_california_schools.jsonl": {
+   "sha1": "7543508de4bfa8e12b4fda196df877a6861b2729",
+   "bytes": 16549
+  },
+  "runs/e1_rep_r1_c2_financial.jsonl": {
+   "sha1": "6a6c7d0cdbe43a9da01f3fe9da16e42f85d425cc",
+   "bytes": 25033
+  },
+  "runs/e1_rep_r1_c2_formula_1.jsonl": {
+   "sha1": "33b63d2d20290a93d33feee6dad9d8c6bdc74ae9",
+   "bytes": 37397
+  },
+  "runs/e1_rep_r1_c2_student_club.jsonl": {
+   "sha1": "1d58e604212df91040957706c0be4ac0fe3e8145",
+   "bytes": 29975
+  },
+  "runs/e1_rep_r1_c2_thrombosis_prediction.jsonl": {
+   "sha1": "d7aa141c2042924f75e1a46b543744b3ecc0b0ce",
+   "bytes": 38275
+  },
+  "runs/e1_rep_r1_c3m_california_schools.jsonl": {
+   "sha1": "8b356c007b8a05d35d1131cde93a316f01d5b8a0",
+   "bytes": 16508
+  },
+  "runs/e1_rep_r1_c3m_financial.jsonl": {
+   "sha1": "c8eeb304b590de5e7079318ff499b26861ac6c1d",
+   "bytes": 25288
+  },
+  "runs/e1_rep_r1_c3m_formula_1.jsonl": {
+   "sha1": "d4e99c82417ae778d8fd68eaae43f54f39710e9f",
+   "bytes": 37801
+  },
+  "runs/e1_rep_r1_c3m_student_club.jsonl": {
+   "sha1": "2e293a3a86e2e3d2746cf0cbd4f26560e0b4b09c",
+   "bytes": 29854
+  },
+  "runs/e1_rep_r1_c3m_thrombosis_prediction.jsonl": {
+   "sha1": "ddd2303a7384798f24f15770e340cbf9f7fe7013",
+   "bytes": 43221
+  },
+  "runs/e1_rep_r1_c3md_california_schools.jsonl": {
+   "sha1": "622e8c786a377e468dd2aa37cadf685cb2b68247",
+   "bytes": 19663
+  },
+  "runs/e1_rep_r1_c3md_financial.jsonl": {
+   "sha1": "a280b515938d4880d7d7719cc1e053c26f23dabd",
+   "bytes": 28846
+  },
+  "runs/e1_rep_r1_c3md_formula_1.jsonl": {
+   "sha1": "5ecf99ae1df3789c32252c866054b3d9495ae798",
+   "bytes": 44685
+  },
+  "runs/e1_rep_r1_c3md_student_club.jsonl": {
+   "sha1": "f452595f85148838d4eb33c9cebd53b3198fc9d0",
+   "bytes": 37818
+  },
+  "runs/e1_rep_r1_c3md_thrombosis_prediction.jsonl": {
+   "sha1": "c3b457e86d1ceee0b92d5c434a2acab74c119d4a",
+   "bytes": 51534
+  },
+  "runs/e1_rep_r1_c3mp_california_schools.jsonl": {
+   "sha1": "d05099807a633550339e21cdb9d04917dcfe2c43",
+   "bytes": 19014
+  },
+  "runs/e1_rep_r1_c3mp_financial.jsonl": {
+   "sha1": "86045a793a663787a6e2dac38abcb26cd323c6be",
+   "bytes": 29084
+  },
+  "runs/e1_rep_r1_c3mp_formula_1.jsonl": {
+   "sha1": "51d1fa2624e5f96e971d38925e71b4eb575911e8",
+   "bytes": 49058
+  },
+  "runs/e1_rep_r1_c3mp_nat_california_schools.jsonl": {
+   "sha1": "03cea673556bb2cd7df69c747d295ca894237bb3",
+   "bytes": 20152
+  },
+  "runs/e1_rep_r1_c3mp_nat_financial.jsonl": {
+   "sha1": "05d8a70afb3fb5e9240f550adbf4d483c740babf",
+   "bytes": 29454
+  },
+  "runs/e1_rep_r1_c3mp_nat_formula_1.jsonl": {
+   "sha1": "3b5a70a1282af148155e02d210f435774457f6e1",
+   "bytes": 50075
+  },
+  "runs/e1_rep_r1_c3mp_nat_student_club.jsonl": {
+   "sha1": "f3b35a9bb14d1a6dc8374b73ea5f5bd40a26f43b",
+   "bytes": 40970
+  },
+  "runs/e1_rep_r1_c3mp_nat_thrombosis_prediction.jsonl": {
+   "sha1": "ce2fe1bc1826df4863da5d7ed49ada090cbc7fd7",
+   "bytes": 52091
+  },
+  "runs/e1_rep_r1_c3mp_student_club.jsonl": {
+   "sha1": "827be5dc693684276d8638114a9c0747e66b1022",
+   "bytes": 40208
+  },
+  "runs/e1_rep_r1_c3mp_thrombosis_prediction.jsonl": {
+   "sha1": "a050e5c5064221adfe234bd7d193f836b0d6f2f1",
+   "bytes": 50288
+  },
+  "runs/e1_rep_r1_c3np_california_schools.jsonl": {
+   "sha1": "0d9ab09c4ef5ff1709282cbc5934303fa5822062",
+   "bytes": 19514
+  },
+  "runs/e1_rep_r1_c3np_financial.jsonl": {
+   "sha1": "9a5d37dd9928556388c8b0b852a96edbc8eb694a",
+   "bytes": 29257
+  },
+  "runs/e1_rep_r1_c3np_formula_1.jsonl": {
+   "sha1": "c9721f0922dd3e772eff6c95a498adbb4d51b833",
+   "bytes": 46251
+  },
+  "runs/e1_rep_r1_c3np_student_club.jsonl": {
+   "sha1": "e816bef5a069f6ed93cbdec4d7073977b906f3f6",
+   "bytes": 38804
+  },
+  "runs/e1_rep_r1_c3np_thrombosis_prediction.jsonl": {
+   "sha1": "362f1c7afdd2e95c536b38343d37e195d8c38c57",
+   "bytes": 50741
+  },
+  "runs/e1_rep_r2_c2_california_schools.jsonl": {
+   "sha1": "bca5585d07d45596130268b5e90182030c128169",
+   "bytes": 16785
+  },
+  "runs/e1_rep_r2_c2_financial.jsonl": {
+   "sha1": "1d05cdf6c98a626dabfc703b05e72fa78addb4dd",
+   "bytes": 24988
+  },
+  "runs/e1_rep_r2_c2_formula_1.jsonl": {
+   "sha1": "5c91caa1f1857c5de44ac8a364402b5ea505cb90",
+   "bytes": 37195
+  },
+  "runs/e1_rep_r2_c2_student_club.jsonl": {
+   "sha1": "361c8aec60bcc967681e7c78f111db0270ef48ad",
+   "bytes": 29407
+  },
+  "runs/e1_rep_r2_c2_thrombosis_prediction.jsonl": {
+   "sha1": "9e3446187312696c0a8701584c0fe5262914b54b",
+   "bytes": 37992
+  },
+  "runs/e1_rep_r2_c3m_california_schools.jsonl": {
+   "sha1": "bffe55f6aa41b212c1f99f8abe3eaafbdfc6bd86",
+   "bytes": 16211
+  },
+  "runs/e1_rep_r2_c3m_financial.jsonl": {
+   "sha1": "9a06135c7348005032c30a4f83eb70b3c88f49a5",
+   "bytes": 24986
+  },
+  "runs/e1_rep_r2_c3m_formula_1.jsonl": {
+   "sha1": "f4b77220b5b592e3fd8e53a7f26b58407cb7fa9a",
+   "bytes": 37288
+  },
+  "runs/e1_rep_r2_c3m_student_club.jsonl": {
+   "sha1": "4d60499ffb4e3895e6477d58f616f677965cdedd",
+   "bytes": 30028
+  },
+  "runs/e1_rep_r2_c3m_thrombosis_prediction.jsonl": {
+   "sha1": "fa2dfc7004d4cbe5973370ea7f2bfd540d5af323",
+   "bytes": 43496
+  },
+  "runs/e1_rep_r2_c3md_california_schools.jsonl": {
+   "sha1": "ba50ab3de8866727e6022337928af0b14e8bb56b",
+   "bytes": 19539
+  },
+  "runs/e1_rep_r2_c3md_financial.jsonl": {
+   "sha1": "628a5785e0bddb3839b0bde05a6edfdb893e12d8",
+   "bytes": 28265
+  },
+  "runs/e1_rep_r2_c3md_formula_1.jsonl": {
+   "sha1": "eb7ac378544a9dfa807f54845e4c5d2103ee7c8d",
+   "bytes": 44628
+  },
+  "runs/e1_rep_r2_c3md_student_club.jsonl": {
+   "sha1": "ed8cf5d5ef2006e5453e6c979c39ad38094203b2",
+   "bytes": 37944
+  },
+  "runs/e1_rep_r2_c3md_thrombosis_prediction.jsonl": {
+   "sha1": "0ee9184559fc72786a6bb17785a03aebbeb16741",
+   "bytes": 51613
+  },
+  "runs/e1_rep_r2_c3mp_california_schools.jsonl": {
+   "sha1": "a79419b78b0654f81eb398f0dad31860e125d20a",
+   "bytes": 19360
+  },
+  "runs/e1_rep_r2_c3mp_financial.jsonl": {
+   "sha1": "40333edada4b7bad940f8c80ab6677530a3c5a48",
+   "bytes": 29529
+  },
+  "runs/e1_rep_r2_c3mp_formula_1.jsonl": {
+   "sha1": "07d5904409ac19085da881304c9b6cc4cd434fa0",
+   "bytes": 48861
+  },
+  "runs/e1_rep_r2_c3mp_nat_california_schools.jsonl": {
+   "sha1": "d82739c1245115bc6e62b1690d13d37f20c74a80",
+   "bytes": 19861
+  },
+  "runs/e1_rep_r2_c3mp_nat_financial.jsonl": {
+   "sha1": "d9a4d20959de36f74a16539099a0449507d8878f",
+   "bytes": 29697
+  },
+  "runs/e1_rep_r2_c3mp_nat_formula_1.jsonl": {
+   "sha1": "ac9e1a021859fb1322a6914aef2fd14a11f4b8be",
+   "bytes": 49631
+  },
+  "runs/e1_rep_r2_c3mp_nat_student_club.jsonl": {
+   "sha1": "29befc9a9b433d30639bf69f31c518590ef300d5",
+   "bytes": 41246
+  },
+  "runs/e1_rep_r2_c3mp_nat_thrombosis_prediction.jsonl": {
+   "sha1": "3a2c5ceee201c30475dfe792b902f7be59b59312",
+   "bytes": 52626
+  },
+  "runs/e1_rep_r2_c3mp_student_club.jsonl": {
+   "sha1": "1d6ce63ef066f86761a514937fd544d70577bd4d",
+   "bytes": 40532
+  },
+  "runs/e1_rep_r2_c3mp_thrombosis_prediction.jsonl": {
+   "sha1": "d6c1501e3c0ca9fe45ecc176db57263bbfaa914a",
+   "bytes": 50608
+  },
+  "runs/e1_rep_r2_c3np_california_schools.jsonl": {
+   "sha1": "38e6f88abf646689d14529490b7cb632a5a1eb7d",
+   "bytes": 19570
+  },
+  "runs/e1_rep_r2_c3np_financial.jsonl": {
+   "sha1": "a872b1370df09c5df3aa1c7d9455b853f8c65095",
+   "bytes": 29504
+  },
+  "runs/e1_rep_r2_c3np_formula_1.jsonl": {
+   "sha1": "63d48bf6bb8325af1e4a63c0867ada537377b29b",
+   "bytes": 47943
+  },
+  "runs/e1_rep_r2_c3np_student_club.jsonl": {
+   "sha1": "7db592558c313457d83197bfc5c317eac85f5994",
+   "bytes": 39076
+  },
+  "runs/e1_rep_r2_c3np_thrombosis_prediction.jsonl": {
+   "sha1": "ee97b0811ca26d2be943ecafeb50495c17bfdeca",
+   "bytes": 50560
+  },
+  "runs/rep_r1_cache.jsonl": {
+   "sha1": "375116af99ee073d7eb4f5852beb422525c6f7a8",
+   "bytes": 775963
+  },
+  "runs/rep_r2_cache.jsonl": {
+   "sha1": "0551ff27f19c4809ca868e58cc82e4829c1d84b1",
+   "bytes": 780694
+  },
+  "stats/repeat_scored_r1_2.json": {
+   "sha1": "0b8b5cec2f1db536184863bd0267708af71e3262",
+   "bytes": 196983
+  },
+  "code/audit_prompt_fields_v25.py": {
+   "sha1": "0016b208515c579da0a14317f3244664858387e1",
+   "bytes": 5815
+  },
+  "stats/audit_prompt_fields_v25.json": {
+   "sha1": "8bf955dc8a1c5455f5e1f24f74a2b5d1ed49113d",
+   "bytes": 256234
+  },
+  "code/audit_swap_probe_v26.py": {
+   "sha1": "d9b78e5739f49cba443e812022c4e12d4212d940",
+   "bytes": 6472
+  },
+  "stats/audit_swap_probe_v26.json": {
+   "sha1": "5364fad00e497b7bc706edda81fc6f2c11497050",
+   "bytes": 55894
+  },
+  "code/audit_event_distribution_v27.py": {
+   "sha1": "4a72ceca912a3e3f8c15191788b823b6f80391c8",
+   "bytes": 2806
+  },
+  "stats/audit_event_distribution_v27.json": {
+   "sha1": "aee6621dbab87a900ae7d9a4e45fb8b06b8dd62b",
+   "bytes": 1194
+  },
+  "event_level_raw_results.csv": {
+   "sha1": "501df2232cff9aa69e728cf62e682ea0e747cf08",
+   "bytes": 2566
+  },
+  "event_level_statistics_audit.xlsx": {
+   "sha1": "91c389daffd96090c64648917e57d8b85c5241c8",
+   "bytes": 10429
+  },
+  "code/recalculate_event_statistics.py": {
+   "sha1": "00e40d3febd013fec8a3dccac6a3315eb41b7fbb",
+   "bytes": 20391
+  },
+  "stats/event_level_statistics_audit.json": {
+   "sha1": "23d6d96aa0bc46b69cbc17d1e84d4c1553eec091",
+   "bytes": 4883
+  },
+  "code/m7_new_rungs.py": {
+   "sha1": "c74c4b6989c35a62b97de1ba832e33aa2860cb7b",
+   "bytes": 8880
+  },
+  "stats/m7_new_rungs.json": {
+   "sha1": "5a0a968c8419852da86aca21e5f6875e04ed57df",
+   "bytes": 8350
+  },
+  "stats/m7_new_rungs_table.jsonl": {
+   "sha1": "3d7900e75a28ba0463caeb4112ae9d1c25a56aa2",
+   "bytes": 659621
   }
  },
  "scripts": {
@@ -634,7 +946,9 @@
   "recompute_ext_summary.py": "0484955cd4035e7713116047fa32edb6198d6830",
   "make_ch7_response_v22.py": "6146614bec527311a0d13878b092b2cb29fe4fc9",
   "audit_ext_paired.py": "84a9d091621bd11c9dac60cd64b543cafb0ddfc4",
-  "audit_recompute_fig9_ext.py": "37589f9b6f54e1a0989451e21e63407c1585c818"
+  "audit_recompute_fig9_ext.py": "37589f9b6f54e1a0989451e21e63407c1585c818",
+  "replicate_rungs.py": "c262898f66e9c16d6cfee815a7bdaef59d43529d",
+  "score_repeats.py": "d0679b77fdcc6f7a073183cfab5e563402a80204"
  },
  "inputs": {
   "e1_dev_full.jsonl": "28f240706e61c89d2093d944e4d41320a8e96c53",

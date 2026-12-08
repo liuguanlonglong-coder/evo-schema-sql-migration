@@ -1,0 +1,1076 @@
+{
+ "version": "audit-swap-v26",
+ "source": "results/m7_new_rungs_table.jsonl + results/m7_segment_swap.py logic; no model calls",
+ "c3x": {
+  "items": 230,
+  "fails": 161,
+  "fails_without_two_segments": 75,
+  "swappable": 86,
+  "rescued": 54,
+  "rate": 62.8,
+  "wilson95": [
+   52.2,
+   72.3
+  ],
+  "random_expected": 43.0,
+  "exact_binomial_two_sided_p": 0.022983,
+  "non_repaired": 32,
+  "non_repaired_kinds": {
+   "wrong_result_after_swap": 31,
+   "execution_error_after_swap": 1
+  },
+  "non_repaired_errors": {
+   "no such column: d.attr_001": 1
+  },
+  "only_two_substr_changed_all": true,
+  "only_two_substr_changed_count": 86
+ },
+ "detail": [
+  {
+   "id": "merge_col:california_schools:16",
+   "db": "california_schools",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001, INSTR(T1.attr_001, CHAR(31))+1)",
+    "SUBSTR(T1.attr_001, 1, INSTR(T1.attr_001, CHAR(31))-1)"
+   ],
+   "swapped_sql": "SELECT COUNT(*) FROM schools AS T1 INNER JOIN satscores AS T2 ON T1.CDSCode = T2.cds WHERE SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'Merged' AND T2.NumTstTakr < 100 AND SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'Alameda'"
+  },
+  {
+   "id": "merge_col:california_schools:48",
+   "db": "california_schools",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1)",
+    "SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1)",
+    "SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1)",
+    "SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1)"
+   ],
+   "swapped_sql": "SELECT CAST(SUM(CASE WHEN SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1) = '54' THEN 1 ELSE 0 END) AS REAL) / SUM(CASE WHEN SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1) = '52' THEN 1 ELSE 0 END) FROM schools WHERE SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1) = 'Merged' AND SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1) = 'Orange'"
+  },
+  {
+   "id": "merge_col:california_schools:70",
+   "db": "california_schools",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(attr_001, INSTR(attr_001, CHAR(31))+1)",
+    "SUBSTR(attr_001, INSTR(attr_001, CHAR(31))+1)",
+    "SUBSTR(attr_001, 1, INSTR(attr_001, CHAR(31))-1)"
+   ],
+   "swapped_sql": "SELECT \n    SUM(CASE WHEN SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1) = 'Active' THEN 1 ELSE 0 END) AS active_count,\n    SUM(CASE WHEN SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1) = 'Closed' THEN 1 ELSE 0 END) AS closed_count\nFROM schools \nWHERE SOC = '69' \n  AND SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1) = 'Alpine'"
+  },
+  {
+   "id": "merge_col:financial:130",
+   "db": "financial",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001, INSTR(T1.attr_001, CHAR(31))+1)",
+    "SUBSTR(T1.attr_001, 1, INSTR(T1.attr_001, CHAR(31))-1)"
+   ],
+   "swapped_sql": "SELECT COUNT(DISTINCT T3.account_id) FROM district AS T1 INNER JOIN client AS T2 ON T1.district_id = T2.district_id INNER JOIN disp AS T3 ON T2.client_id = T3.client_id LEFT JOIN card AS T4 ON T3.disp_id = T4.disp_id WHERE (SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'south Bohemia' OR SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'south Bohemia') AND T3.type = 'OWNER' AND T4.card_id IS NULL"
+  },
+  {
+   "id": "merge_col:financial:133",
+   "db": "financial",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(attr_001, INSTR(attr_001, CHAR(31)) + 1)",
+    "SUBSTR(attr_001, 1, INSTR(attr_001, CHAR(31)) - 1)"
+   ],
+   "swapped_sql": "SELECT district_id, SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1) AS branch_location, SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1) AS district_name FROM district ORDER BY A13 DESC LIMIT 1"
+  },
+  {
+   "id": "merge_col:formula_1:1001",
+   "db": "formula_1",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(d.attr_001,1,INSTR(d.attr_001,CHAR(31))-1)",
+    "SUBSTR(d.attr_001,INSTR(d.attr_001,CHAR(31))+1)",
+    "SUBSTR(q.q3, 1, INSTR(q.q3, ':') - 1)",
+    "SUBSTR(q.q3, INSTR(q.q3, '.') + 1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(d.attr_001,INSTR(d.attr_001,CHAR(31))+1) || ' ' || SUBSTR(d.attr_001,1,INSTR(d.attr_001,CHAR(31))-1) AS full_name\nFROM qualifying AS q\nINNER JOIN drivers AS d ON q.driverId = d.driverId\nINNER JOIN races AS r ON q.raceId = r.raceId\nINNER JOIN circuits AS c ON r.circuitId = c.circuitId\nWHERE r.year = 2008 AND c.name = 'Marina Bay Street Circuit' AND q.q3 IS NOT NULL\nORDER BY CAST(SUBSTR(d.attr_001,INSTR(d.attr_001,CHAR(31))+1) AS INTEGER) * 60 + CAST(SUBSTR(q.q3, INSTR(q.q3, ':') + 1, INSTR(q.q3, '.') - INSTR(q.q3, ':') - 1) AS REAL) + CAST(SUBSTR(d.attr_001,1,INSTR(d.attr_001,CHAR(31))-1) AS REAL) / 1000 ASC\nLIMIT 1"
+  },
+  {
+   "id": "merge_col:formula_1:1002",
+   "db": "formula_1",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(d.attr_001,1,INSTR(d.attr_001,CHAR(31))-1)",
+    "SUBSTR(d.attr_001,INSTR(d.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(d.attr_001,INSTR(d.attr_001,CHAR(31))+1) || ' ' || SUBSTR(d.attr_001,1,INSTR(d.attr_001,CHAR(31))-1) AS full_name, d.nationality, r.name AS first_race_name\nFROM drivers d\nINNER JOIN results res ON d.driverId = res.driverId\nINNER JOIN races r ON res.raceId = r.raceId\nWHERE d.dob = (SELECT MAX(dob) FROM drivers)\nORDER BY r.date ASC\nLIMIT 1"
+  },
+  {
+   "id": "merge_col:formula_1:1004",
+   "db": "formula_1",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(d.attr_001,1,INSTR(d.attr_001,CHAR(31))-1)",
+    "SUBSTR(d.attr_001,INSTR(d.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUM(ds.wins), SUBSTR(d.attr_001,INSTR(d.attr_001,CHAR(31))+1) || ' ' || SUBSTR(d.attr_001,1,INSTR(d.attr_001,CHAR(31))-1) AS full_name FROM driverStandings AS ds INNER JOIN drivers AS d ON ds.driverId = d.driverId ORDER BY d.dob ASC LIMIT 1"
+  },
+  {
+   "id": "merge_col:formula_1:1007",
+   "db": "formula_1",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T2.attr_001,1,INSTR(T2.attr_001,CHAR(31))-1)",
+    "SUBSTR(T2.attr_001,INSTR(T2.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT MAX(T1.milliseconds) FROM pitStops AS T1 INNER JOIN drivers AS T2 ON T1.driverId = T2.driverId WHERE SUBSTR(T2.attr_001,INSTR(T2.attr_001,CHAR(31))+1) = 'Lewis' AND SUBSTR(T2.attr_001,1,INSTR(T2.attr_001,CHAR(31))-1) = 'Hamilton'"
+  },
+  {
+   "id": "merge_col:formula_1:1008",
+   "db": "formula_1",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T2.attr_001,1,INSTR(T2.attr_001,CHAR(31))-1)",
+    "SUBSTR(T2.attr_001,INSTR(T2.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT T1.lap FROM pitStops AS T1 INNER JOIN drivers AS T2 on T1.driverId = T2.driverId INNER JOIN races AS T3 on T1.raceId = T3.raceId WHERE SUBSTR(T2.attr_001,INSTR(T2.attr_001,CHAR(31))+1) = 'Lewis' AND SUBSTR(T2.attr_001,1,INSTR(T2.attr_001,CHAR(31))-1) = 'Hamilton' AND T3.year = 2011 AND T3.name = 'Australian Grand Prix'"
+  },
+  {
+   "id": "merge_col:formula_1:1010",
+   "db": "formula_1",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T2.attr_001,1,INSTR(T2.attr_001,CHAR(31))-1)",
+    "SUBSTR(T2.attr_001,INSTR(T2.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT MIN(T1.time) FROM lapTimes AS T1 INNER JOIN drivers AS T2 ON T1.driverId = T2.driverId WHERE SUBSTR(T2.attr_001,INSTR(T2.attr_001,CHAR(31))+1) = 'Lewis' AND SUBSTR(T2.attr_001,1,INSTR(T2.attr_001,CHAR(31))-1) = 'Hamilton'"
+  },
+  {
+   "id": "merge_col:formula_1:1011",
+   "db": "formula_1",
+   "kind": "execution_error_after_swap",
+   "err": "no such column: d.attr_001",
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(time, 1, INSTR(time, ':') - 1)",
+    "SUBSTR(time, 1, INSTR(time, ':') - 1)",
+    "SUBSTR(time, INSTR(time, '.') + 1)",
+    "SUBSTR(time, INSTR(time, '.') + 1)",
+    "SUBSTR(d.attr_001, 1, INSTR(d.attr_001, CHAR(31)) - 1)",
+    "SUBSTR(d.attr_001, INSTR(d.attr_001, CHAR(31)) + 1)"
+   ],
+   "swapped_sql": "WITH lap_times_in_seconds AS (\n    SELECT \n        driverId, \n        (CASE \n            WHEN SUBSTR(d.attr_001,INSTR(d.attr_001,CHAR(31))+1) <> '' \n            THEN CAST(SUBSTR(d.attr_001,INSTR(d.attr_001,CHAR(31))+1) AS REAL) * 60 \n            ELSE 0 \n        END + \n        CASE \n            WHEN SUBSTR(time, INSTR(time, ':') + 1, INSTR(time, '.') - INSTR(time, ':') - 1) <> '' \n            THEN CAST(SUBSTR(time, INSTR(time, ':') + 1, INSTR(time, '.') - INSTR(time, ':') - 1) AS REAL) \n            ELSE 0 \n        END + \n        CASE \n            WHEN SUBSTR(d.attr_001,1,INSTR(d.attr_001,CHAR(31))-1) <> '' \n            THEN CAST(SUBSTR(d.attr_001,1,INSTR(d.attr_001,CHAR(31))-1) AS REAL) / 1000 \n            ELSE 0 \n        END) AS time_in_seconds \n    FROM lapTimes\n)\nSELECT \n    SUBSTR(d.attr_001,INSTR(d.attr_001,CHAR(31))+1) AS forename,\n    SUBSTR(d.attr_001,1,INSTR(d.attr_001,CHAR(31))-1) AS surname,\n    t1.driverId\nFROM (\n    SELECT \n        driverId, \n        MIN(time_in_seconds) AS min_time_in_seconds \n    FROM lap_times_in_seconds \n    GROUP BY driverId\n) AS t1 \nINNER JOIN drivers AS d ON t1.driverId = d.driverId \nORDER BY t1.min_time_in_seconds ASC \nLIMIT 20"
+  },
+  {
+   "id": "merge_col:formula_1:1012",
+   "db": "formula_1",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T2.attr_001,1,INSTR(T2.attr_001,CHAR(31))-1)",
+    "SUBSTR(T2.attr_001,INSTR(T2.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT T1.position FROM lapTimes AS T1 INNER JOIN drivers AS T2 ON T1.driverId = T2.driverId WHERE SUBSTR(T2.attr_001,INSTR(T2.attr_001,CHAR(31))+1) = 'Lewis' AND SUBSTR(T2.attr_001,1,INSTR(T2.attr_001,CHAR(31))-1) = 'Hamilton' ORDER BY T1.milliseconds ASC LIMIT 1"
+  },
+  {
+   "id": "merge_col:formula_1:1018",
+   "db": "formula_1",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1)",
+    "SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT AVG(milliseconds) FROM pitStops AS T1 INNER JOIN drivers AS T2 on T1.driverId = T2.driverId WHERE SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1) = 'Lewis' AND SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1) = 'Hamilton'"
+  },
+  {
+   "id": "merge_col:formula_1:859",
+   "db": "formula_1",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T2.attr_001,1,INSTR(T2.attr_001,CHAR(31))-1)",
+    "SUBSTR(T2.attr_001,INSTR(T2.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT T1.q1 FROM qualifying AS T1 INNER JOIN drivers AS T2 ON T2.driverId = T1.driverId WHERE T1.raceId = 354 AND (SUBSTR(T2.attr_001,INSTR(T2.attr_001,CHAR(31))+1) = 'Bruno' AND SUBSTR(T2.attr_001,1,INSTR(T2.attr_001,CHAR(31))-1) = 'Senna')"
+  },
+  {
+   "id": "merge_col:formula_1:866",
+   "db": "formula_1",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(drivers.attr_001,1,INSTR(drivers.attr_001,CHAR(31))-1)",
+    "SUBSTR(drivers.attr_001,INSTR(drivers.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT DISTINCT SUBSTR(drivers.attr_001,INSTR(drivers.attr_001,CHAR(31))+1) AS forename, SUBSTR(drivers.attr_001,1,INSTR(drivers.attr_001,CHAR(31))-1) AS surname, drivers.url FROM lapTimes INNER JOIN drivers ON drivers.driverId = lapTimes.driverId WHERE lapTimes.raceId = 161 AND lapTimes.time LIKE '1:27%'"
+  },
+  {
+   "id": "merge_col:formula_1:870",
+   "db": "formula_1",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T2.attr_001,1,INSTR(T2.attr_001,CHAR(31))-1)",
+    "SUBSTR(T2.attr_001,INSTR(T2.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT T1.q1 FROM qualifying AS T1 INNER JOIN drivers AS T2 ON T2.driverId = T1.driverId WHERE T1.raceId = 345 AND (SUBSTR(T2.attr_001,INSTR(T2.attr_001,CHAR(31))+1) = 'Lucas' AND SUBSTR(T2.attr_001,1,INSTR(T2.attr_001,CHAR(31))-1) = 'di Grassi')"
+  },
+  {
+   "id": "merge_col:formula_1:873",
+   "db": "formula_1",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001, INSTR(T1.attr_001, CHAR(31))+1)",
+    "SUBSTR(T1.attr_001, 1, INSTR(T1.attr_001, CHAR(31))-1)"
+   ],
+   "swapped_sql": "SELECT T2.time FROM drivers AS T1 INNER JOIN results AS T2 ON T2.driverId = T1.driverId WHERE T2.raceId = 743 AND T1.attr_001 LIKE '%' || CHAR(31) || 'McLaren' AND SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'McLaren' AND SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'Bruce'"
+  },
+  {
+   "id": "merge_col:formula_1:878",
+   "db": "formula_1",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(drivers.attr_001,1,INSTR(drivers.attr_001,CHAR(31))-1)",
+    "SUBSTR(drivers.attr_001,INSTR(drivers.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(drivers.attr_001,INSTR(drivers.attr_001,CHAR(31))+1) || ' ' || SUBSTR(drivers.attr_001,1,INSTR(drivers.attr_001,CHAR(31))-1) AS full_name\nFROM lapTimes\nINNER JOIN drivers ON drivers.driverId = lapTimes.driverId\nWHERE lapTimes.raceId = 348\nORDER BY lapTimes.time ASC\nLIMIT 1"
+  },
+  {
+   "id": "merge_col:formula_1:880",
+   "db": "formula_1",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1)",
+    "SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT (SUM(IIF(T2.raceId = 853, T2.fastestLapSpeed, 0)) - SUM(IIF(T2.raceId = 854, T2.fastestLapSpeed, 0))) * 100.0 / SUM(IIF(T2.raceId = 853, T2.fastestLapSpeed, 0)) FROM drivers AS T1 INNER JOIN results AS T2 ON T2.driverId = T1.driverId WHERE SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'Paul' AND SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'di Resta'"
+  },
+  {
+   "id": "merge_col:formula_1:891",
+   "db": "formula_1",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(d.attr_001,1,INSTR(d.attr_001,CHAR(31))-1)",
+    "SUBSTR(d.attr_001,INSTR(d.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(d.attr_001,INSTR(d.attr_001,CHAR(31))+1) AS forename, SUBSTR(d.attr_001,1,INSTR(d.attr_001,CHAR(31))-1) AS surname FROM races AS r INNER JOIN driverStandings AS ds ON ds.raceId = r.raceId INNER JOIN drivers AS d ON d.driverId = ds.driverId WHERE r.name = 'Singapore Grand Prix' AND r.year = 2010 ORDER BY ds.position ASC"
+  },
+  {
+   "id": "merge_col:formula_1:892",
+   "db": "formula_1",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(d.attr_001,1,INSTR(d.attr_001,CHAR(31))-1)",
+    "SUBSTR(d.attr_001,INSTR(d.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(d.attr_001,INSTR(d.attr_001,CHAR(31))+1) || ' ' || SUBSTR(d.attr_001,1,INSTR(d.attr_001,CHAR(31))-1) AS full_name, SUM(r.points) AS total_points FROM results r JOIN drivers d ON r.driverId = d.driverId GROUP BY r.driverId ORDER BY total_points DESC LIMIT 1"
+  },
+  {
+   "id": "merge_col:formula_1:893",
+   "db": "formula_1",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(d.attr_001,1,INSTR(d.attr_001,CHAR(31))-1)",
+    "SUBSTR(d.attr_001,INSTR(d.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(d.attr_001,INSTR(d.attr_001,CHAR(31))+1) AS forename, SUBSTR(d.attr_001,1,INSTR(d.attr_001,CHAR(31))-1) AS surname, ds.points FROM races AS r INNER JOIN driverStandings AS ds ON ds.raceId = r.raceId INNER JOIN drivers AS d ON d.driverId = ds.driverId WHERE r.name = 'Chinese Grand Prix' AND r.year = 2017 ORDER BY ds.points DESC LIMIT 3"
+  },
+  {
+   "id": "merge_col:formula_1:894",
+   "db": "formula_1",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(d.attr_001,1,INSTR(d.attr_001,CHAR(31))-1)",
+    "SUBSTR(d.attr_001,INSTR(d.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT MIN(l.milliseconds) AS best_lap_time, SUBSTR(d.attr_001,INSTR(d.attr_001,CHAR(31))+1) AS driver_forename, SUBSTR(d.attr_001,1,INSTR(d.attr_001,CHAR(31))-1) AS driver_surname, r.name AS race_name FROM lapTimes l JOIN drivers d ON l.driverId = d.driverId JOIN races r ON l.raceId = r.raceId WHERE l.milliseconds IS NOT NULL ORDER BY l.milliseconds ASC LIMIT 1"
+  },
+  {
+   "id": "merge_col:formula_1:895",
+   "db": "formula_1",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T3.attr_001,1,INSTR(T3.attr_001,CHAR(31))-1)",
+    "SUBSTR(T3.attr_001,INSTR(T3.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT AVG(T2.milliseconds) FROM races AS T1 INNER JOIN lapTimes AS T2 ON T2.raceId = T1.raceId INNER JOIN drivers AS T3 ON T3.driverId = T2.driverId WHERE SUBSTR(T3.attr_001,INSTR(T3.attr_001,CHAR(31))+1) = 'Lewis' AND SUBSTR(T3.attr_001,1,INSTR(T3.attr_001,CHAR(31))-1) = 'Hamilton' AND T1.year = 2009 AND T1.name = 'Malaysian Grand Prix'"
+  },
+  {
+   "id": "merge_col:formula_1:903",
+   "db": "formula_1",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1)",
+    "SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT COUNT(*) \nFROM drivers AS T1 \nINNER JOIN driverStandings AS T2 ON T2.driverId = T1.driverId \nINNER JOIN races AS T3 ON T3.raceId = T2.raceId \nINNER JOIN circuits AS T4 ON T4.circuitId = T3.circuitId \nWHERE SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'Michael' \n  AND SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'Schumacher' \n  AND T4.name = 'Sepang International Circuit' \n  AND T2.wins > 0"
+  },
+  {
+   "id": "merge_col:formula_1:905",
+   "db": "formula_1",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1)",
+    "SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT AVG(T2.points) FROM drivers AS T1 INNER JOIN driverStandings AS T2 ON T2.driverId = T1.driverId INNER JOIN races AS T3 ON T3.raceId = T2.raceId WHERE (SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'Eddie' AND SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'Irvine') AND T3.year = 2000"
+  },
+  {
+   "id": "merge_col:formula_1:906",
+   "db": "formula_1",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T3.attr_001,1,INSTR(T3.attr_001,CHAR(31))-1)",
+    "SUBSTR(T3.attr_001,INSTR(T3.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT T1.name, T2.points FROM races AS T1 INNER JOIN driverStandings AS T2 ON T2.raceId = T1.raceId INNER JOIN drivers AS T3 ON T3.driverId = T2.driverId WHERE SUBSTR(T3.attr_001,INSTR(T3.attr_001,CHAR(31))+1) = 'Lewis' AND SUBSTR(T3.attr_001,1,INSTR(T3.attr_001,CHAR(31))-1) = 'Hamilton' ORDER BY T1.year ASC, T1.round ASC LIMIT 1"
+  },
+  {
+   "id": "merge_col:formula_1:926",
+   "db": "formula_1",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1)",
+    "SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT MIN(T2.fastestLapTime) FROM drivers AS T1 INNER JOIN results AS T2 ON T2.driverId = T1.driverId WHERE SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'Lewis' AND SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'Hamilton' AND T2.fastestLapTime IS NOT NULL"
+  },
+  {
+   "id": "merge_col:formula_1:927",
+   "db": "formula_1",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(drivers.attr_001,1,INSTR(drivers.attr_001,CHAR(31))-1)",
+    "SUBSTR(drivers.attr_001,INSTR(drivers.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(drivers.attr_001,INSTR(drivers.attr_001,CHAR(31))+1) AS forename, SUBSTR(drivers.attr_001,1,INSTR(drivers.attr_001,CHAR(31))-1) AS surname FROM drivers INNER JOIN results ON results.driverId = drivers.driverId WHERE results.fastestLapSpeed IS NOT NULL ORDER BY CAST(results.fastestLapSpeed AS REAL) DESC LIMIT 1"
+  },
+  {
+   "id": "merge_col:formula_1:929",
+   "db": "formula_1",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T3.attr_001,1,INSTR(T3.attr_001,CHAR(31))-1)",
+    "SUBSTR(T3.attr_001,INSTR(T3.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT T1.name FROM races AS T1 INNER JOIN results AS T2 ON T2.raceId = T1.raceId INNER JOIN drivers AS T3 ON T3.driverId = T2.driverId WHERE SUBSTR(T3.attr_001,INSTR(T3.attr_001,CHAR(31))+1) = 'Lewis' AND SUBSTR(T3.attr_001,1,INSTR(T3.attr_001,CHAR(31))-1) = 'Hamilton'"
+  },
+  {
+   "id": "merge_col:formula_1:932",
+   "db": "formula_1",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(drivers.attr_001,1,INSTR(drivers.attr_001,CHAR(31))-1)",
+    "SUBSTR(drivers.attr_001,INSTR(drivers.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT DISTINCT races.year FROM races JOIN results ON races.raceId = results.raceId JOIN drivers ON results.driverId = drivers.driverId WHERE SUBSTR(drivers.attr_001,INSTR(drivers.attr_001,CHAR(31))+1) = 'Lewis' AND SUBSTR(drivers.attr_001,1,INSTR(drivers.attr_001,CHAR(31))-1) = 'Hamilton'"
+  },
+  {
+   "id": "merge_col:formula_1:933",
+   "db": "formula_1",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T3.attr_001,1,INSTR(T3.attr_001,CHAR(31))-1)",
+    "SUBSTR(T3.attr_001,INSTR(T3.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT T2.positionOrder FROM races AS T1 INNER JOIN results AS T2 ON T2.raceId = T1.raceId INNER JOIN drivers AS T3 ON T3.driverId = T2.driverId WHERE SUBSTR(T3.attr_001,INSTR(T3.attr_001,CHAR(31))+1) = 'Lewis' AND SUBSTR(T3.attr_001,1,INSTR(T3.attr_001,CHAR(31))-1) = 'Hamilton' AND T1.name = 'Chinese Grand Prix' AND T1.year = 2008"
+  },
+  {
+   "id": "merge_col:formula_1:934",
+   "db": "formula_1",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(drivers.attr_001,1,INSTR(drivers.attr_001,CHAR(31))-1)",
+    "SUBSTR(drivers.attr_001,INSTR(drivers.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(drivers.attr_001,INSTR(drivers.attr_001,CHAR(31))+1) AS forename, SUBSTR(drivers.attr_001,1,INSTR(drivers.attr_001,CHAR(31))-1) AS surname FROM races INNER JOIN results ON results.raceId = races.raceId INNER JOIN drivers ON drivers.driverId = results.driverId WHERE results.grid = 4 AND races.name = 'Australian Grand Prix' AND races.year = 1989"
+  },
+  {
+   "id": "merge_col:formula_1:936",
+   "db": "formula_1",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T3.attr_001,1,INSTR(T3.attr_001,CHAR(31))-1)",
+    "SUBSTR(T3.attr_001,INSTR(T3.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT T1.fastestLap FROM results AS T1 INNER JOIN races AS T2 ON T1.raceId = T2.raceId INNER JOIN drivers AS T3 ON T1.driverId = T3.driverId WHERE T2.name = 'Australian Grand Prix' AND T2.year = 2008 AND SUBSTR(T3.attr_001,INSTR(T3.attr_001,CHAR(31))+1) = 'Lewis' AND SUBSTR(T3.attr_001,1,INSTR(T3.attr_001,CHAR(31))-1) = 'Hamilton'"
+  },
+  {
+   "id": "merge_col:formula_1:938",
+   "db": "formula_1",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(drivers.attr_001,1,INSTR(drivers.attr_001,CHAR(31))-1)",
+    "SUBSTR(drivers.attr_001,INSTR(drivers.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(drivers.attr_001,INSTR(drivers.attr_001,CHAR(31))+1) AS forename, SUBSTR(drivers.attr_001,1,INSTR(drivers.attr_001,CHAR(31))-1) AS surname, drivers.url FROM drivers INNER JOIN results ON drivers.driverId = results.driverId INNER JOIN races ON races.raceId = results.raceId WHERE races.name = 'Australian Grand Prix' AND results.position = 1 AND races.year = 2008"
+  },
+  {
+   "id": "merge_col:formula_1:941",
+   "db": "formula_1",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1)",
+    "SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUM(T2.points) FROM drivers AS T1 INNER JOIN results AS T2 ON T1.driverId = T2.driverId WHERE SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'Lewis' AND SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'Hamilton'"
+  },
+  {
+   "id": "merge_col:formula_1:942",
+   "db": "formula_1",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T2.fastestLapTime, 1, INSTR(T2.fastestLapTime, ':') - 1)",
+    "SUBSTR(T2.fastestLapTime, INSTR(T2.fastestLapTime, ':') + 1)",
+    "SUBSTR(T1.attr_001, INSTR(T1.attr_001, CHAR(31)) + 1)",
+    "SUBSTR(T1.attr_001, 1, INSTR(T1.attr_001, CHAR(31)) - 1)"
+   ],
+   "swapped_sql": "SELECT AVG(CAST(SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) AS INTEGER) * 60 + CAST(SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) AS REAL)) FROM drivers AS T1 INNER JOIN results AS T2 ON T1.driverId = T2.driverId WHERE SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'Hamilton' AND SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'Lewis'"
+  },
+  {
+   "id": "merge_col:formula_1:956",
+   "db": "formula_1",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(drivers.attr_001,1,INSTR(drivers.attr_001,CHAR(31))-1)",
+    "SUBSTR(drivers.attr_001,INSTR(drivers.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(drivers.attr_001,INSTR(drivers.attr_001,CHAR(31))+1) AS forename, SUBSTR(drivers.attr_001,1,INSTR(drivers.attr_001,CHAR(31))-1) AS surname FROM results INNER JOIN drivers ON results.driverId = drivers.driverId WHERE CAST(SUBSTR(drivers.dob, 1, 4) AS INTEGER) > 1975 AND results.rank = 2"
+  },
+  {
+   "id": "merge_col:formula_1:958",
+   "db": "formula_1",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(drivers.attr_001,1,INSTR(drivers.attr_001,CHAR(31))-1)",
+    "SUBSTR(drivers.attr_001,INSTR(drivers.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(drivers.attr_001,INSTR(drivers.attr_001,CHAR(31))+1) AS forename, SUBSTR(drivers.attr_001,1,INSTR(drivers.attr_001,CHAR(31))-1) AS surname, results.fastestLapTime FROM results INNER JOIN drivers ON results.driverId = drivers.driverId WHERE results.fastestLapTime IS NOT NULL ORDER BY results.fastestLapTime ASC LIMIT 1"
+  },
+  {
+   "id": "merge_col:formula_1:991",
+   "db": "formula_1",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1)",
+    "SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1) || ' ' || SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1) AS full_name, dob FROM drivers WHERE nationality = 'Austrian' AND CAST(SUBSTR(dob, 1, 4) AS INTEGER) BETWEEN 1981 AND 1991"
+  },
+  {
+   "id": "merge_col:formula_1:992",
+   "db": "formula_1",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1)",
+    "SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1) || ' ' || SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1) AS full_name, url, dob FROM drivers WHERE nationality = 'German' AND dob BETWEEN '1971-01-01' AND '1985-12-31' ORDER BY dob DESC"
+  },
+  {
+   "id": "merge_col:formula_1:995",
+   "db": "formula_1",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1)",
+    "SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT AVG(T2.points) FROM drivers AS T1 INNER JOIN driverStandings AS T2 ON T1.driverId = T2.driverId INNER JOIN races AS T3 ON T3.raceId = T2.raceId WHERE SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'Lewis' AND SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'Hamilton' AND T3.name = 'Turkish Grand Prix'"
+  },
+  {
+   "id": "merge_col:student_club:1312",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1)",
+    "SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT T2.major_name FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'Angela' AND SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'Sanders'"
+  },
+  {
+   "id": "merge_col:student_club:1314",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1)",
+    "SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1) AS first_name, SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1) AS last_name FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T2.department = 'Art and Design Department'"
+  },
+  {
+   "id": "merge_col:student_club:1320",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T3.attr_001, INSTR(T3.attr_001, CHAR(31))+1)",
+    "SUBSTR(T3.attr_001, 1, INSTR(T3.attr_001, CHAR(31))-1)"
+   ],
+   "swapped_sql": "SELECT T1.event_name FROM event AS T1 INNER JOIN attendance AS T2 ON T1.event_id = T2.link_to_event INNER JOIN member AS T3 ON T2.link_to_member = T3.member_id WHERE SUBSTR(T3.attr_001,1,INSTR(T3.attr_001,CHAR(31))-1) = 'Mclean' AND SUBSTR(T3.attr_001,INSTR(T3.attr_001,CHAR(31))+1) = 'Maya'"
+  },
+  {
+   "id": "merge_col:student_club:1321",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T3.attr_001, INSTR(T3.attr_001, CHAR(31))+1)",
+    "SUBSTR(T3.attr_001, 1, INSTR(T3.attr_001, CHAR(31))-1)"
+   ],
+   "swapped_sql": "SELECT COUNT(T1.event_id) FROM event AS T1 INNER JOIN attendance AS T2 ON T1.event_id = T2.link_to_event INNER JOIN member AS T3 ON T2.link_to_member = T3.member_id WHERE SUBSTR(T3.attr_001,1,INSTR(T3.attr_001,CHAR(31))-1) = 'Harrison' AND SUBSTR(T3.attr_001,INSTR(T3.attr_001,CHAR(31))+1) = 'Sacha' AND SUBSTR(T1.event_date, 1, 4) = '2019'"
+  },
+  {
+   "id": "merge_col:student_club:1327",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1)",
+    "SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1), SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1) FROM member AS T1 INNER JOIN attendance AS T2 ON T1.member_id = T2.link_to_member INNER JOIN event AS T3 ON T2.link_to_event = T3.event_id WHERE T3.event_name = 'Laugh Out Loud'"
+  },
+  {
+   "id": "merge_col:student_club:1329",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1)",
+    "SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT T2.county FROM member AS T1 INNER JOIN zip_code AS T2 ON T1.zip = T2.zip_code WHERE SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'Sherri' AND SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'Ramsey'"
+  },
+  {
+   "id": "merge_col:student_club:1330",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001, INSTR(T1.attr_001, CHAR(31))+1)",
+    "SUBSTR(T1.attr_001, 1, INSTR(T1.attr_001, CHAR(31))-1)"
+   ],
+   "swapped_sql": "SELECT T2.college FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'Hewitt' AND SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'Tyler'"
+  },
+  {
+   "id": "merge_col:student_club:1334",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1)",
+    "SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1), SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1) FROM member AS T1 INNER JOIN zip_code AS T2 ON T1.zip = T2.zip_code WHERE T2.state = 'Illinois'"
+  },
+  {
+   "id": "merge_col:student_club:1336",
+   "db": "student_club",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001, INSTR(T1.attr_001, CHAR(31))+1)",
+    "SUBSTR(T1.attr_001, INSTR(T1.attr_001, CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT DISTINCT T2.department FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'Pierce' OR SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'Guidi'"
+  },
+  {
+   "id": "merge_col:student_club:1339",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001, INSTR(T1.attr_001, CHAR(31))+1)",
+    "SUBSTR(T1.attr_001, 1, INSTR(T1.attr_001, CHAR(31))-1)"
+   ],
+   "swapped_sql": "SELECT AVG(T2.cost) FROM member AS T1 INNER JOIN expense AS T2 ON T1.member_id = T2.link_to_member WHERE SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'Allen' AND SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'Elijah' AND (SUBSTR(T2.expense_date, 6, 2) = '09' OR SUBSTR(T2.expense_date, 6, 2) = '10')"
+  },
+  {
+   "id": "merge_col:student_club:1347",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1)",
+    "SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT T2.county FROM member AS T1 INNER JOIN zip_code AS T2 ON T1.zip = T2.zip_code WHERE SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'Adela' AND SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'O''Gallagher'"
+  },
+  {
+   "id": "merge_col:student_club:1351",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1)",
+    "SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT T2.major_name FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'Brent' AND SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'Thomason'"
+  },
+  {
+   "id": "merge_col:student_club:1353",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1)",
+    "SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT T2.type FROM member AS T1 INNER JOIN zip_code AS T2 ON T1.zip = T2.zip_code WHERE SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'Christof' AND SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'Nielson'"
+  },
+  {
+   "id": "merge_col:student_club:1355",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1)",
+    "SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT T2.state FROM member AS T1 INNER JOIN zip_code AS T2 ON T1.zip = T2.zip_code WHERE SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'Sacha' AND SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'Harrison'"
+  },
+  {
+   "id": "merge_col:student_club:1357",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1)",
+    "SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT T2.date_received FROM member AS T1 INNER JOIN income AS T2 ON T1.member_id = T2.link_to_member WHERE SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'Connor' AND SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'Hilton' AND T2.source = 'Dues'"
+  },
+  {
+   "id": "merge_col:student_club:1358",
+   "db": "student_club",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1)",
+    "SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1) || ' ' || SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1) AS full_name FROM member AS T1 INNER JOIN income AS T2 ON T1.member_id = T2.link_to_member WHERE T2.source = 'Dues' ORDER BY T2.date_received LIMIT 1"
+  },
+  {
+   "id": "merge_col:student_club:1364",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1)",
+    "SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT T2.city, T2.county, T2.state FROM member AS T1 INNER JOIN zip_code AS T2 ON T1.zip = T2.zip_code WHERE SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'Amy' AND SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'Firth'"
+  },
+  {
+   "id": "merge_col:student_club:1372",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1)",
+    "SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT T2.date_received FROM member AS T1 INNER JOIN income AS T2 ON T1.member_id = T2.link_to_member WHERE SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'Casey' AND SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'Mason'"
+  },
+  {
+   "id": "merge_col:student_club:1375",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1)",
+    "SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1), SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) FROM member AS T1 INNER JOIN major AS T2 ON T1.link_to_major = T2.major_id WHERE T2.department = 'School of Applied Sciences, Technology and Education'"
+  },
+  {
+   "id": "merge_col:student_club:1381",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1)",
+    "SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1) AS first_name, SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1) AS last_name FROM member AS T1 INNER JOIN attendance AS T2 ON T1.member_id = T2.link_to_member GROUP BY T2.link_to_member HAVING COUNT(T2.link_to_event) > 7"
+  },
+  {
+   "id": "merge_col:student_club:1382",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1)",
+    "SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1), SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1) FROM major AS T1 INNER JOIN member AS T2 ON T1.major_id = T2.link_to_major INNER JOIN attendance AS T3 ON T2.member_id = T3.link_to_member INNER JOIN event AS T4 ON T3.link_to_event = T4.event_id WHERE T4.event_name = 'Community Theater' AND T1.major_name = 'Interior Design'"
+  },
+  {
+   "id": "merge_col:student_club:1383",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1)",
+    "SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1) AS first_name, SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1) AS last_name FROM member AS T1 INNER JOIN zip_code AS T2 ON T1.zip = T2.zip_code WHERE T2.city = 'Georgetown' AND T2.state = 'South Carolina'"
+  },
+  {
+   "id": "merge_col:student_club:1384",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1)",
+    "SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUM(T2.amount) FROM member AS T1 INNER JOIN income AS T2 ON T1.member_id = T2.link_to_member WHERE SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'Grant' AND SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'Gilmour'"
+  },
+  {
+   "id": "merge_col:student_club:1385",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1)",
+    "SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1) AS first_name, SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1) AS last_name FROM member AS T1 INNER JOIN income AS T2 ON T1.member_id = T2.link_to_member WHERE T2.amount > 40"
+  },
+  {
+   "id": "merge_col:student_club:1388",
+   "db": "student_club",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1)",
+    "SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1) || ' ' || SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1) AS full_name, source FROM member INNER JOIN income ON member.member_id = income.link_to_member GROUP BY member.member_id, source ORDER BY SUM(amount) DESC LIMIT 1"
+  },
+  {
+   "id": "merge_col:student_club:1396",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T2.attr_001,1,INSTR(T2.attr_001,CHAR(31))-1)",
+    "SUBSTR(T2.attr_001,INSTR(T2.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT COUNT(T3.link_to_event), T1.major_name FROM major AS T1 INNER JOIN member AS T2 ON T1.major_id = T2.link_to_major INNER JOIN attendance AS T3 ON T2.member_id = T3.link_to_member WHERE SUBSTR(T2.attr_001,INSTR(T2.attr_001,CHAR(31))+1) = 'Luisa' AND SUBSTR(T2.attr_001,1,INSTR(T2.attr_001,CHAR(31))-1) = 'Guidi'"
+  },
+  {
+   "id": "merge_col:student_club:1399",
+   "db": "student_club",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001, INSTR(T1.attr_001, CHAR(31))+1)",
+    "SUBSTR(T1.attr_001, 1, INSTR(T1.attr_001, CHAR(31))-1)"
+   ],
+   "swapped_sql": "SELECT CASE WHEN T3.event_name = 'Women''s Soccer' THEN 'YES' ELSE 'NO' END AS result FROM member AS T1 INNER JOIN attendance AS T2 ON T1.member_id = T2.link_to_member INNER JOIN event AS T3 ON T2.link_to_event = T3.event_id WHERE SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'Mclean' AND SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'Maya'"
+  },
+  {
+   "id": "merge_col:student_club:1410",
+   "db": "student_club",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1)",
+    "SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1) || ' ' || SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1), SUM(cost) FROM member INNER JOIN expense ON member.member_id = expense.link_to_member WHERE member.member_id = 'rec4BLdZHS2Blfp4v'"
+  },
+  {
+   "id": "merge_col:student_club:1411",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001, INSTR(T1.attr_001, CHAR(31))+1)",
+    "SUBSTR(T1.attr_001, 1, INSTR(T1.attr_001, CHAR(31))-1)"
+   ],
+   "swapped_sql": "SELECT T2.expense_description FROM member AS T1 INNER JOIN expense AS T2 ON T1.member_id = T2.link_to_member WHERE SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'Harrison' AND SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'Sacha'"
+  },
+  {
+   "id": "merge_col:student_club:1414",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T2.attr_001,1,INSTR(T2.attr_001,CHAR(31))-1)",
+    "SUBSTR(T2.attr_001,INSTR(T2.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT T1.major_name FROM major AS T1 INNER JOIN member AS T2 ON T1.major_id = T2.link_to_major WHERE SUBSTR(T2.attr_001,INSTR(T2.attr_001,CHAR(31))+1) = 'Phillip' AND SUBSTR(T2.attr_001,1,INSTR(T2.attr_001,CHAR(31))-1) = 'Cullen'"
+  },
+  {
+   "id": "merge_col:student_club:1445",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1)",
+    "SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1) AS first_name, SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1) AS last_name FROM member WHERE t_shirt_size = 'X-Large'"
+  },
+  {
+   "id": "merge_col:student_club:1456",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1)",
+    "SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1) AS first_name, SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1) AS last_name FROM expense AS T1 INNER JOIN budget AS T2 ON T1.link_to_budget = T2.budget_id INNER JOIN member AS T3 ON T1.link_to_member = T3.member_id ORDER BY T2.spent DESC LIMIT 5"
+  },
+  {
+   "id": "merge_col:student_club:1459",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1)",
+    "SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT T2.major_name, T2.department FROM member AS T1 INNER JOIN major AS T2 ON T2.major_id = T1.link_to_major WHERE SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'Garrett' AND SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'Gerke'"
+  },
+  {
+   "id": "merge_col:student_club:1460",
+   "db": "student_club",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1)",
+    "SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1) || ' ' || SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1) AS full_name, cost FROM expense INNER JOIN member ON expense.link_to_member = member.member_id WHERE expense_description = 'Water, Veggie tray, supplies'"
+  },
+  {
+   "id": "merge_col:student_club:1464",
+   "db": "student_club",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1)",
+    "SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT DISTINCT SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1) || ' ' || SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1) AS full_name, T4.amount FROM member AS T3 INNER JOIN income AS T4 ON T4.link_to_member = T3.member_id WHERE T4.date_received = '2019-09-09'"
+  },
+  {
+   "id": "merge_col:student_club:1466",
+   "db": "student_club",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1)",
+    "SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1) || ' ' || SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1) AS full_name, college FROM member INNER JOIN major ON major.major_id = member.link_to_major WHERE member.position = 'Secretary'"
+  },
+  {
+   "id": "merge_col:student_club:1468",
+   "db": "student_club",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1)",
+    "SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT T2.city FROM member AS T1 INNER JOIN zip_code AS T2 ON T2.zip_code = T1.zip WHERE SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'Garrett' AND SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1) = 'Gerke'"
+  },
+  {
+   "id": "merge_col:thrombosis_prediction:1149",
+   "db": "thrombosis_prediction",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(attr_001, INSTR(attr_001, CHAR(31)) + 1)",
+    "SUBSTR(attr_001, INSTR(attr_001, CHAR(31)) + 1)",
+    "SUBSTR(attr_001, 1, INSTR(attr_001, CHAR(31)) - 1)"
+   ],
+   "swapped_sql": "SELECT \n    CASE \n        WHEN in_patients > out_patients THEN 'in-patient'\n        ELSE 'outpatient'\n    END AS more_common,\n    ROUND(ABS(in_patients - out_patients) * 100.0 / (in_patients + out_patients), 2) AS deviation_percentage\nFROM (\n    SELECT \n        SUM(CASE WHEN SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1) = '+' THEN 1 ELSE 0 END) AS in_patients,\n        SUM(CASE WHEN SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1) = '-' THEN 1 ELSE 0 END) AS out_patients\n    FROM Patient\n    WHERE SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1) = 'M'\n) counts"
+  },
+  {
+   "id": "merge_col:thrombosis_prediction:1152",
+   "db": "thrombosis_prediction",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1)",
+    "SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1)"
+   ],
+   "swapped_sql": "SELECT SUM(CASE WHEN SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1) = '+' THEN 1.0 ELSE 0 END) / SUM(CASE WHEN SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1) = '-' THEN 1 ELSE 0 END) FROM Patient WHERE Diagnosis = 'SLE'"
+  },
+  {
+   "id": "merge_col:thrombosis_prediction:1169",
+   "db": "thrombosis_prediction",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1)",
+    "SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1)",
+    "SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1)",
+    "SUBSTR(T1.attr_001,1,INSTR(T1.attr_001,CHAR(31))-1)"
+   ],
+   "swapped_sql": "SELECT CAST(SUM(CASE WHEN T2.UA > 8.0 AND SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'M' THEN 1 ELSE 0 END) AS REAL) / SUM(CASE WHEN T2.UA > 6.5 AND SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'F' THEN 1 ELSE 0 END) FROM Patient AS T1 INNER JOIN Laboratory AS T2 ON T1.ID = T2.ID WHERE (T2.UA > 8.0 AND SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'M') OR (T2.UA > 6.5 AND SUBSTR(T1.attr_001,INSTR(T1.attr_001,CHAR(31))+1) = 'F')"
+  },
+  {
+   "id": "merge_col:thrombosis_prediction:1219",
+   "db": "thrombosis_prediction",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(P.attr_001,1,INSTR(P.attr_001,CHAR(31))-1)",
+    "SUBSTR(P.attr_001,INSTR(P.attr_001,CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT AVG(LatestLab.UA) \nFROM (\n    SELECT L.ID, L.UA\n    FROM Laboratory L\n    INNER JOIN Patient P ON L.ID = P.ID\n    WHERE L.Date = (\n        SELECT MAX(Date)\n        FROM Laboratory\n        WHERE ID = L.ID\n    )\n    AND (\n        (L.UA < 6.5 AND SUBSTR(P.attr_001,INSTR(P.attr_001,CHAR(31))+1) = 'F') \n        OR \n        (L.UA < 8.0 AND SUBSTR(P.attr_001,1,INSTR(P.attr_001,CHAR(31))-1) = 'M')\n    )\n) AS LatestLab"
+  },
+  {
+   "id": "merge_col:thrombosis_prediction:1225",
+   "db": "thrombosis_prediction",
+   "kind": "wrong_result_after_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(attr_001, INSTR(attr_001, CHAR(31))+1)",
+    "SUBSTR(attr_001, INSTR(attr_001, CHAR(31))+1)"
+   ],
+   "swapped_sql": "SELECT SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1) AS SEX, COUNT(DISTINCT Patient.ID) \nFROM Patient \nINNER JOIN Laboratory ON Patient.ID = Laboratory.ID \nWHERE Laboratory.`T-BIL` >= 2.0 \nGROUP BY SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1)"
+  },
+  {
+   "id": "merge_col:thrombosis_prediction:1237",
+   "db": "thrombosis_prediction",
+   "kind": "repaired_by_swap",
+   "err": null,
+   "only_two_substr_changed": true,
+   "orig_segments": [
+    "SUBSTR(attr_001, INSTR(attr_001, CHAR(31))+1)",
+    "SUBSTR(attr_001, 1, INSTR(attr_001, CHAR(31))-1)"
+   ],
+   "swapped_sql": "SELECT DISTINCT Patient.ID, SUBSTR(attr_001,1,INSTR(attr_001,CHAR(31))-1) AS SEX \nFROM Patient \nINNER JOIN Laboratory ON Patient.ID = Laboratory.ID \nWHERE Laboratory.HGB < 10 \n  AND SUBSTR(attr_001,INSTR(attr_001,CHAR(31))+1) = '-'"
+  }
+ ]
+}

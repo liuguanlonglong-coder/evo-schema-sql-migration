@@ -1,0 +1,50 @@
+{
+ "version": "audit-event-dist-v27",
+ "formula": "100*(EX_C3mp,e/n_e - EX_C3m,e/n_e)",
+ "source": "results/audit_ext_paired.json",
+ "sets": {
+  "28_constructed": {
+   "n_events": 25,
+   "positive": 23,
+   "negative": 0,
+   "tie": 2,
+   "median": 88.9,
+   "q1": 80.0,
+   "q3": 100.0,
+   "iqr": 20.0,
+   "min": 0.0,
+   "max": 100.0,
+   "note": "3 of the 28 constructed events carry no items (n=0) and cannot yield a rate; they are counted as ties in the sign table. Distribution statistics use the 25 events with items."
+  },
+  "25_with_items": {
+   "n_events": 25,
+   "positive": 23,
+   "negative": 0,
+   "tie": 2,
+   "median": 88.9,
+   "q1": 80.0,
+   "q3": 100.0,
+   "iqr": 20.0,
+   "min": 0.0,
+   "max": 100.0
+  },
+  "22_validated": {
+   "n_events": 22,
+   "positive": 21,
+   "negative": 0,
+   "tie": 1,
+   "median": 87.3,
+   "q1": 80.5,
+   "q3": 100.0,
+   "iqr": 19.5,
+   "min": 0.0,
+   "max": 100.0
+  }
+ },
+ "deprecated": {
+  "formula": "100*(EX_C3mp,e - EX_C3m,e)/n_pass",
+  "error": "numerator counts over n, denominator uses n_pass; produces impossible values >100",
+  "old_22_validated_max": 200.0,
+  "old_22_validated_median": 93.1
+ }
+}
